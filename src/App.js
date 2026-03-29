@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import { CartProvider } from './context/CartContext';
+import Home from './pages/Home';
+import Cart from './pages/Cart';
+import Login from './pages/Login';
+import Product from './pages/Product';
 
-function App() {
+// Simple router: 'home', 'cart', 'login', 'product'
+export default function App() {
+  const [page, setPage] = useState('home');
+  const [theme, setTheme] = useState('default');
+
+  // selectedProduct holds the product object clicked from Home
+  const [selectedProduct, setSelectedProduct] = useState(null);
+
+  const nav = { page, setPage, selectedProduct, setSelectedProduct };
+  const themeProps = { theme, setTheme };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <CartProvider>
+      <div data-theme={theme}>
+        {page === 'home'    && <Home    nav={nav} themeProps={themeProps} />}
+        {page === 'cart'    && <Cart    nav={nav} themeProps={themeProps} />}
+        {page === 'login'   && <Login   nav={nav} themeProps={themeProps} />}
+        {page === 'product' && <Product nav={nav} themeProps={themeProps} />}
+      </div>
+    </CartProvider>
   );
 }
-
-export default App;
